@@ -199,6 +199,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
   box-shadow: 0 7px 24px rgb(18 14 8 / .16);
 }
 .header-panel[data-open] { display: block; }
+.language-panel { max-height: calc(100dvh - 5rem); overflow-y: auto; }
 .header-panel-label { padding: .45rem .55rem .25rem; color: var(--quiet); font-size: .75rem; font-weight: 650; }
 .language-option { position: relative; cursor: pointer; }
 .language-option input {
@@ -610,6 +611,19 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .hero h1:lang(ja) { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
 .learning h2:lang(ja) { font-size: clamp(2rem, 4.4vw, 4.3rem); }
 :is(.story h2, .availability h2, .document h1):lang(ja) { font-size: clamp(1.9rem, 4.2vw, 4rem); }
+
+:root:lang(ko) { --localized-serif: 'AppleMyungjo', 'Batang', 'Noto Serif CJK KR', serif; }
+:root:lang(zh-Hant) { --localized-serif: 'Songti TC', 'PMingLiU', 'Noto Serif CJK TC', serif; }
+:root:lang(zh-Hans) { --localized-serif: 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif; }
+:is(.hero h1, .learning h2, .story h2, .availability h2, .document h1):is(:lang(ko), :lang(zh)) {
+  font-family: var(--localized-serif);
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+:is(.hero h1, .learning h2) em:is(:lang(ko), :lang(zh)) { font-style: normal; }
+.hero h1:is(:lang(ko), :lang(zh)) { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
+.learning h2:is(:lang(ko), :lang(zh)) { font-size: clamp(2rem, 4.4vw, 4.3rem); }
+:is(.story h2, .availability h2, .document h1):is(:lang(ko), :lang(zh)) { font-size: clamp(1.9rem, 4.2vw, 4rem); }
 
 @media (max-width: 420px) {
   .hero h1:lang(fr) { font-size: clamp(2.75rem, 12vw, 3.65rem); }

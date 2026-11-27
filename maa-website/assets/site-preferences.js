@@ -2,7 +2,7 @@
     const root = document.documentElement;
     const languageKey = 'maa-site-language';
     const themeKey = 'maa-site-theme';
-    const languages = ['en', 'fr', 'ja'];
+    const languages = ['en', 'fr', 'ja', 'ko', 'zh-Hant', 'zh-Hans'];
     const themes = ['light', 'dark'];
     const themeColors = Array.from(document.querySelectorAll('[data-theme-color]'), (tag) => ({
         tag,
@@ -28,7 +28,13 @@
     function browserLanguage() {
         const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
         for (const tag of preferred) {
-            const language = tag?.toLowerCase().split('-')[0];
+            const [language, ...parts] = (tag ?? '').toLowerCase().replaceAll('_', '-').split('-');
+            if (language === 'zh') {
+                if (parts[0] === 'hant' || parts[0] === 'hans') {
+                    return parts[0] === 'hant' ? 'zh-Hant' : 'zh-Hans';
+                }
+                return ['tw', 'hk', 'mo'].includes(parts[0]) ? 'zh-Hant' : 'zh-Hans';
+            }
             if (languages.includes(language)) return language;
         }
         return 'en';

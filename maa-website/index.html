@@ -14,11 +14,11 @@
   <meta property="og:image:alt" content="Maa: Learn Thai by typing. A preview of the Thai keyboard in the app." data-i18n-content="home.socialImageAlt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/maa-icon.png" type="image/png">
-  <script src="assets/site-preferences.js?v=theme-toggle"></script>
-  <link rel="stylesheet" href="assets/site.css?v=hero-typing">
+  <script src="assets/site-preferences.js?v=language-pack"></script>
+  <link rel="stylesheet" href="assets/site.css?v=language-pack">
   <link rel="preload" href="assets/noto-thai.ttf" as="font" type="font/ttf" crossorigin>
-  <script src="assets/site-copy.js?v=hero-typing" defer></script>
-  <script src="assets/demo.js?v=launch-status" defer></script>
+  <script src="assets/site-copy.js?v=language-pack" defer></script>
+  <script src="assets/demo.js?v=language-pack" defer></script>
   <script src="assets/hero-typing.js" defer></script>
 </head>
 <body>
@@ -47,6 +47,9 @@
             <label class="language-option"><input name="maa-language" type="radio" value="en"><span lang="en">English</span></label>
             <label class="language-option"><input name="maa-language" type="radio" value="fr"><span lang="fr">Français</span></label>
             <label class="language-option"><input name="maa-language" type="radio" value="ja"><span lang="ja">日本語</span></label>
+            <label class="language-option"><input name="maa-language" type="radio" value="ko"><span lang="ko">한국어</span></label>
+            <label class="language-option"><input name="maa-language" type="radio" value="zh-Hant"><span lang="zh-Hant">繁體中文</span></label>
+            <label class="language-option"><input name="maa-language" type="radio" value="zh-Hans"><span lang="zh-Hans">简体中文</span></label>
           </div>
         </div>
         <button class="header-icon theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" data-i18n-aria-label="common.darkMode" title="Dark mode" data-i18n-title="common.darkMode" data-site-theme>
@@ -158,7 +161,7 @@
       <div class="availability-copy">
         <ul class="store-platforms" aria-label="Planned stores" data-i18n-aria-label="home.plannedStores"><li>App Store</li><li>Google Play</li></ul>
         <p data-i18n="home.availabilityDescription">Starter lessons and review exercises are free. A one-time purchase unlocks the full course.</p>
-        <p data-i18n="home.appLanguages">The app supports English and French.</p>
+        <p data-i18n="home.appLanguages">The app supports English, French, Japanese, Korean, Traditional Chinese, and Simplified Chinese.</p>
         <a class="text-link" href="support.html" data-i18n="home.androidSupport">Android support</a>
       </div>
     </section>
@@ -167,7 +170,7 @@
       <h2 id="story-title" data-i18n="home.storyTitle">Why I built Maa</h2>
       <div class="story-copy">
         <p data-i18n="home.storyDescription">The language apps I tried didn’t help me remember the Thai letters. I wanted something I’d use myself, so I built Maa around typing real words, a few letters at a time.</p>
-        <p class="story-author">Valentin Bell, developer of Maa</p>
+        <p class="story-author" data-i18n="home.storyAuthor">Valentin Bell, developer of Maa</p>
       </div>
     </section>
   </main>
