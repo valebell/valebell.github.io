@@ -2,7 +2,7 @@
     const root = document.documentElement;
     const languageKey = 'maa-site-language';
     const themeKey = 'maa-site-theme';
-    const languages = ['en', 'fr', 'ja', 'ko', 'zh-Hant', 'zh-Hans'];
+    const languages = ['en', 'fr', 'de', 'ja', 'ko', 'zh-Hant', 'zh-Hans'];
     const themes = ['light', 'dark'];
     const themeColors = Array.from(document.querySelectorAll('[data-theme-color]'), (tag) => ({
         tag,

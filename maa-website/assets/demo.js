@@ -7,6 +7,11 @@ function setupDemo(demo) {
     const translations = {
         en: {
             meanings: { come: 'to come', good: 'good', crow: 'crow' },
+            pronunciationTips: {
+                come: 'long ah, mid tone',
+                good: 'long ee, mid tone',
+                crow: 'k as in skate, long ah, mid tone',
+            },
             progress: (current, total) => `Word ${current} of ${total}`,
             actions: {
                 skip: 'Skip word',
@@ -25,6 +30,11 @@ function setupDemo(demo) {
         },
         fr: {
             meanings: { come: 'venir', good: 'bon', crow: 'corbeau' },
+            pronunciationTips: {
+                come: 'tenez le a sur un ton moyen',
+                good: 'tenez le i sur un ton moyen',
+                crow: 'k comme dans « ski », puis a long sur un ton moyen',
+            },
             progress: (current, total) => `Mot ${current} sur ${total}`,
             actions: {
                 skip: 'Passer ce mot',
@@ -41,8 +51,36 @@ function setupDemo(demo) {
                 finished: 'Vous êtes à la fin de la mini-leçon.',
             },
         },
+        de: {
+            meanings: { come: 'kommen', good: 'gut', crow: 'Krähe' },
+            pronunciationTips: {
+                come: 'langes a, mittlerer Ton',
+                good: 'langes i, mittlerer Ton',
+                crow: 'k ohne Luftstoß, langes a, mittlerer Ton',
+            },
+            progress: (current, total) => `Wort ${current} von ${total}`,
+            actions: {
+                skip: 'Wort überspringen',
+                next: 'Nächstes Wort',
+                restart: 'Nochmal üben',
+            },
+            prompts: {
+                start: 'Tippe auf die goldene Taste ({key}). Du brauchst keine Thai-Tastatur.',
+                newWord: 'Ein neues Wort. Fang mit {key} an.',
+                wrong: 'Versuch es mit der Taste {key}.',
+                nextLetter: 'Gib jetzt {key} ein.',
+                complete: 'Das Wort ist fertig. Bereit für das nächste?',
+                finishedAll: 'Übung geschafft! Du hast drei Wörter auf Thai getippt.',
+                finished: 'Du bist am Ende der Übung angekommen.',
+            },
+        },
         ja: {
             meanings: { come: '来る', good: 'よい', crow: 'カラス' },
+            pronunciationTips: {
+                come: '「マー」と中くらいの高さで平らに',
+                good: '「ディー」と中くらいの高さで平らに',
+                crow: '「カー」と息を強く出さず、中くらいの高さで平らに',
+            },
             progress: (current, total) => `${total}語中${current}語目`,
             actions: {
                 skip: 'この単語をスキップ',
@@ -61,6 +99,11 @@ function setupDemo(demo) {
         },
         ko: {
             meanings: { come: '오다', good: '좋다', crow: '까마귀' },
+            pronunciationTips: {
+                come: '‘마’의 모음을 중간 높이로 길게 유지해요.',
+                good: '목을 울려 d를 내고 ‘이’를 중간 높이로 길게 유지해요.',
+                crow: '숨을 세게 내뿜지 않는 k로 시작해 ‘아’를 중간 높이로 길게 유지해요.',
+            },
             progress: (current, total) => `단어 ${current}/${total}`,
             actions: {
                 skip: '이 단어 건너뛰기',
@@ -79,6 +122,11 @@ function setupDemo(demo) {
         },
         'zh-Hant': {
             meanings: { come: '來', good: '好', crow: '烏鴉' },
+            pronunciationTips: {
+                come: 'ㄇ 接長 ㄚ，念泰語中平調',
+                good: 'd 起音時聲帶振動，接長 ㄧ，念中平調',
+                crow: '不送氣的 ㄍ 接長 ㄚ，念中平調',
+            },
             progress: (current, total) => `第 ${current} 個單字，共 ${total} 個`,
             actions: {
                 skip: '跳過這個單字',
@@ -97,6 +145,11 @@ function setupDemo(demo) {
         },
         'zh-Hans': {
             meanings: { come: '来', good: '好', crow: '乌鸦' },
+            pronunciationTips: {
+                come: '像拼音 m 接长 a，音高保持在中间',
+                good: '起音时声带振动，发浊 d，再接长 i，读中平调',
+                crow: '像拼音 g 接长 a，起音不送气，读中平调',
+            },
             progress: (current, total) => `第 ${current} 个单词，共 ${total} 个`,
             actions: {
                 skip: '跳过这个单词',
@@ -149,7 +202,10 @@ function setupDemo(demo) {
 
     function renderLabels() {
         const text = copy();
-        meaning.textContent = text.meanings[words[wordIndex].meaning];
+        const current = words[wordIndex];
+        const tip = text.pronunciationTips?.[current.meaning];
+        reading.textContent = tip ? `${current.pronunciation} (${tip})` : current.pronunciation;
+        meaning.textContent = text.meanings[current.meaning];
         progress.textContent = text.progress(wordIndex + 1, words.length);
         const wordAction = letterIndex === letters.length ? 'next' : 'skip';
         next.textContent = text.actions[roundFinished ? 'restart' : wordAction];
@@ -186,7 +242,6 @@ function setupDemo(demo) {
             void word.offsetWidth;
             word.classList.add('is-new');
         }
-        reading.textContent = current.pronunciation;
         renderLabels();
 
         slots.replaceChildren(...letters.map(() => {
