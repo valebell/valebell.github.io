@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Get help with Maa, Thai audio, learning progress, and Google Play purchases." data-i18n-content="support.description">
+  <meta name="description" content="Get help with Maa on Android and iOS, from restoring your course purchase to playing Thai audio and moving your progress to a new device." data-i18n-content="support.description">
   <meta name="theme-color" content="#f5f1e6" media="(prefers-color-scheme: light)" data-theme-color="light">
   <meta name="theme-color" content="#26221b" media="(prefers-color-scheme: dark)" data-theme-color="dark">
   <title data-i18n="support.title">Support · Maa</title>
   <link rel="icon" href="assets/maa-icon.png" type="image/png">
   <script src="assets/site-preferences.js?v=german"></script>
   <link rel="stylesheet" href="assets/site.css?v=german">
-  <script src="assets/site-copy.js?v=german" defer></script>
+  <script src="assets/site-copy.js?v=dual-launch" defer></script>
 </head>
 <body class="document-page">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -58,26 +58,31 @@
 
   <main id="main" class="shell document">
     <div class="document-intro">
-      <p class="eyebrow" data-i18n="support.eyebrow">Help with Maa</p>
+      <p class="eyebrow" data-i18n="common.platforms">Maa for Android and iOS</p>
       <h1 data-i18n="common.support">Support</h1>
       <p data-i18n="support.intro">Find your progress, restore the full course, or get Thai audio working.</p>
     </div>
 
     <article class="doc-content">
       <h2 data-i18n="support.purchaseHeading">How do I restore the full course?</h2>
-      <p data-i18n="support.purchase">Open Maa’s <strong data-i18n="common.fullCourse">Full course</strong> screen from Settings or Vocabulary. Connect to the internet, confirm that the Google Play Store is using the account that made the purchase, and tap <strong data-i18n="common.restorePurchase">Restore purchase</strong>. For refunds or payment problems, see <a href="https://support.google.com/googleplay/answer/2479637?hl=en" data-i18n="support.refundHelp" data-i18n-href="common.refundUrl">Google Play purchase and refund help</a>.</p>
+      <p data-i18n="support.purchase">Sign in to Google Play on Android or the App Store on iPhone or iPad with the account you used to buy the course. Connect to the internet, open <strong data-i18n="common.fullCourse">Full course</strong> in Maa’s settings, and tap <strong data-i18n="common.restorePurchase">Restore purchase</strong>. Purchases can be restored through the store where you bought them.</p>
+      <p data-i18n="common.refundHelp">To request a refund, follow the instructions for the store you used. <a href="https://support.google.com/googleplay/answer/2479637?hl=en" data-i18n="terms.refundPolicy" data-i18n-href="common.refundUrl">Google Play’s refund policy</a> · <a href="https://support.apple.com/en-us/118223" data-i18n="common.appleRefundLabel" data-i18n-href="common.appleRefundUrl">App Store refunds</a></p>
 
       <h2 data-i18n="support.audioHeading">Why can’t I hear the Thai audio?</h2>
-      <p data-i18n="support.audio">When Maa reports that Thai audio is unavailable, tap <strong data-i18n="support.audioHelp">Help</strong> and open <strong data-i18n="support.speechSettings">Speech settings</strong>. Install or enable a Thai voice in Android’s text-to-speech settings. Return to Maa and tap <strong data-i18n="support.tryAgain">Try again</strong>. You can keep practising without sound while you set it up.</p>
+      <p data-i18n="support.audio">On Android, tap <strong data-i18n="support.audioHelp">Help</strong> when Maa says Thai audio is unavailable, then open <strong data-i18n="support.speechSettings">Speech settings</strong>. Install or enable a Thai voice and return to Maa.</p>
+      <p data-i18n="support.audioIos">On iPhone or iPad, open Settings → Accessibility → Read &amp; Speak → Voices. Choose a Thai voice, download it if prompted, and return to Maa.</p>
+      <p data-i18n="support.audioRetry">Tap <strong data-i18n="support.tryAgain">Try again</strong> to check the voice. You can also keep practising without sound.</p>
 
       <h2 data-i18n="support.progressHeading">Will my progress move to a new device?</h2>
-      <p data-i18n="support.progress">Maa saves progress on your device. Android may restore it if you have an eligible backup or use a device-to-device transfer. Check your Android backup settings before switching devices. If you reset your progress inside Maa, <strong data-i18n="support.restoreProgress">Settings → Restore previous progress</strong> can recover the most recent in-app restore point.</p>
+      <p data-i18n="support.progress">Maa saves progress on your device. When moving to another device on the same platform, use Android’s backup or device transfer, or restore your iPhone or iPad from a backup that includes Maa. If you switch between Android and iOS, you start with a new learning history.</p>
+      <p data-i18n="support.reset">If you reset progress inside Maa, use <strong data-i18n="support.restoreProgress">Settings → Restore previous progress</strong> on that device to recover the most recent restore point.</p>
 
       <h2 data-i18n="support.dataHeading">How do I erase my data?</h2>
-      <p data-i18n="support.data">Use Android <strong data-i18n="support.clearStoragePath">Settings → Apps → Maa → Storage → Clear storage</strong> or <strong data-i18n="common.clearData">Clear data</strong>. This removes progress, preferences, and the in-app restore point from that device. See the <a href="privacy.html" data-i18n="privacy.heading">Privacy Policy</a> for what Android can back up.</p>
+      <p data-i18n="support.data">On Android, open <strong data-i18n="support.clearStoragePath">Settings → Apps → Maa → Storage → Clear storage</strong> or choose <strong data-i18n="common.clearData">Clear data</strong>. This erases local progress, preferences, and the in-app restore point.</p>
+      <p data-i18n="support.dataIos">On iPhone or iPad, open Settings → General, then iPhone Storage or iPad Storage. Select Maa and tap Delete App to erase its local data. For details about device backups, see the <a href="privacy.html" data-i18n="privacy.heading">Privacy Policy</a>.</p>
 
       <h2 data-i18n="support.contactHeading">Contact Maa</h2>
-      <p data-i18n="support.contact">Email the developer at <a href="mailto:contact@valentinbell.dev">contact@valentinbell.dev</a>. For a bug report, include your Android version, Maa version, and the steps that led to the problem. Leave out passwords and payment information.</p>
+      <p data-i18n="support.contact">Email the developer at <a href="mailto:contact@valentinbell.dev">contact@valentinbell.dev</a>. For a bug report, include your device model, Android or iOS version, Maa version, and the steps that led to the problem. Leave out passwords and payment information.</p>
     </article>
   </main>
 
